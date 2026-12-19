@@ -30,7 +30,6 @@
       --card-bg: #1c2230;
       --card-text: #f8fafc;
       --accent: #f5c542;
-      --muted: #94a3b8;
     }
 
     * {
@@ -51,41 +50,41 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 72px 14px 32px;
       overflow-x: hidden;
     }
 
     /* 右上角工具列 */
     .toolbar {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       display: flex;
       gap: 8px;
       z-index: 20;
     }
 
     .toolbar button {
-      background: rgba(30, 41, 59, 0.78);
+      background: rgba(30, 41, 59, 0.82);
       border: 1px solid rgba(245, 197, 66, 0.35);
       color: #f8fafc;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       backdrop-filter: blur(8px);
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .toolbar button:hover {
-      background: rgba(51, 65, 85, 0.9);
+      background: rgba(51, 65, 85, 0.95);
       border-color: var(--accent);
       transform: translateY(-1px);
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 860px;
       text-align: center;
       position: relative;
       z-index: 10;
@@ -98,60 +97,59 @@
       border: 1px solid rgba(245, 197, 66, 0.45);
       background: rgba(245, 197, 66, 0.12);
       color: var(--accent);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       letter-spacing: 0.06em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(1.75rem, 5vw, 3.2rem);
       font-weight: 800;
       letter-spacing: 0.04em;
       background: linear-gradient(135deg, #fff7d6 0%, #f5c542 55%, #d99b26 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .subtitle {
-      font-size: clamp(1rem, 2.3vw, 1.3rem);
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
       color: #cbd5e1;
       line-height: 1.6;
-      max-width: 720px;
-      margin: 0 auto 38px;
+      max-width: 700px;
+      margin: 0 auto 32px;
     }
 
-    /* 翻頁時鐘區塊 */
+    /* 翻頁時鐘區塊：手機與桌機皆維持單列 4 張 */
     .countdown {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(10px, 2.5vw, 24px);
-      flex-wrap: wrap;
-      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(6px, 2vw, 22px);
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 32px;
     }
 
     .time-group {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .flip-card {
+      --card-h: clamp(78px, 20vw, 168px);
+      --digit-size: clamp(1.95rem, 8.8vw, 4.9rem);
       position: relative;
-      width: clamp(78px, 18vw, 148px);
-      height: clamp(92px, 21vw, 168px);
-      perspective: 700px;
-      border-radius: 14px;
+      width: 100%;
+      height: var(--card-h);
+      perspective: 800px;
+      border-radius: 12px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       background: var(--card-bg);
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      line-height: clamp(92px, 21vw, 168px);
-      color: var(--card-text);
+      overflow: hidden;
     }
 
     .flip-card::after {
@@ -161,7 +159,7 @@
       right: 0;
       top: 50%;
       height: 2px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
       transform: translateY(-50%);
       z-index: 6;
     }
@@ -172,27 +170,36 @@
       width: 100%;
       height: 50%;
       overflow: hidden;
-      background: linear-gradient(180deg, #242c3e 0%, #171c28 100%);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .half.top {
       top: 0;
-      border-radius: 14px 14px 0 0;
-      transform-origin: bottom;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #242c3e 0%, #171c28 100%);
+      transform-origin: center bottom;
     }
 
     .half.bottom {
       bottom: 0;
-      border-radius: 0 0 14px 14px;
+      border-radius: 0 0 12px 12px;
       background: linear-gradient(180deg, #161b26 0%, #1f2636 100%);
-      transform-origin: top;
+      transform-origin: center top;
     }
 
     .half span {
       position: absolute;
       left: 0;
       width: 100%;
+      height: var(--card-h);
+      line-height: var(--card-h);
       text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: var(--digit-size);
+      color: var(--card-text);
+      white-space: nowrap;
     }
 
     .half.top span {
@@ -200,18 +207,18 @@
     }
 
     .half.bottom span {
-      bottom: 0;
+      top: calc(var(--card-h) * -0.5);
     }
 
     .flip-top {
       z-index: 5;
-      animation: flipDownTop 0.32s ease-in forwards;
+      animation: flipDownTop 0.3s ease-in forwards;
     }
 
     .flip-bottom {
       z-index: 4;
       transform: rotateX(90deg);
-      animation: flipDownBottom 0.32s ease-out 0.32s forwards;
+      animation: flipDownBottom 0.3s ease-out 0.3s forwards;
     }
 
     @keyframes flipDownTop {
@@ -225,31 +232,31 @@
     }
 
     .label {
-      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
       color: var(--accent);
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       font-weight: 600;
     }
 
     .target-info {
       display: inline-block;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: #cbd5e1;
-      font-size: 0.98rem;
+      font-size: clamp(0.85rem, 2.4vw, 0.98rem);
     }
 
     .celebrate-banner {
       display: none;
-      margin-top: 24px;
-      padding: 18px 24px;
+      margin-top: 22px;
+      padding: 16px 22px;
       border-radius: 16px;
       background: rgba(245, 197, 66, 0.14);
       border: 1px solid rgba(245, 197, 66, 0.5);
       color: #fef08a;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
       font-weight: 700;
     }
 
@@ -257,7 +264,6 @@
       display: inline-block;
     }
 
-    /* 煙火彩帶畫布 */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -335,6 +341,7 @@
   <script>
     const TARGET_TIME = new Date("2026-12-31T13:00:00+08:00").getTime();
     const state = { days: null, hours: null, minutes: null, seconds: null };
+    const timers = { days: null, hours: null, minutes: null, seconds: null };
     let celebrated = false;
 
     function pad(num) {
@@ -359,6 +366,8 @@
       const oldVal = state[key];
       state[key] = newVal;
 
+      if (timers[key]) clearTimeout(timers[key]);
+
       el.innerHTML = `
         <div class="half top"><span>${newVal}</span></div>
         <div class="half bottom"><span>${oldVal}</span></div>
@@ -366,7 +375,10 @@
         <div class="half bottom flip-bottom"><span>${newVal}</span></div>
       `;
 
-      setTimeout(() => renderStaticCard(el, newVal), 650);
+      timers[key] = setTimeout(() => {
+        renderStaticCard(el, newVal);
+        timers[key] = null;
+      }, 620);
     }
 
     function tick() {
@@ -401,7 +413,6 @@
     tick();
     setInterval(tick, 1000);
 
-    // 簡易煙火彩帶特效
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -457,7 +468,6 @@
       }
     }
 
-    // 按鈕事件
     const toast = document.getElementById("toast");
     function showToast(msg) {
       toast.textContent = msg;
